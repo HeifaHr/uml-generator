@@ -1,0 +1,32 @@
+[
+  {
+    "prompt": "Système de Gestion de Bibliothèque : un Adhérent peut emprunter des Livres. Un Livre est écrit par un ou plusieurs Auteurs.",
+    "type": "CLASS",
+    "mermaid": "classDiagram\n    class Adherent {\n        +String nom\n        +emprunter(Livre)\n    }\n    class Livre {\n        +String titre\n        +Boolean estDisponible\n    }\n    class Auteur {\n        +String nom\n    }\n    Adherent \"0..1\" --> \"0..*\" Livre : emprunte\n    Livre \"*\" --> \"1..*\" Auteur : écrit par"
+  },
+  {
+    "prompt": "Gestion de Commandes : Une Commande contient des Lignes de Commande. Chaque ligne concerne un Produit. La Commande est passée par un Client.",
+    "type": "CLASS",
+    "mermaid": "classDiagram\n    Client \"1\" -- \"*\" Commande : passe\n    Commande \"1\" *-- \"1..*\" LigneCommande : contient\n    LigneCommande \"*\" --> \"1\" Produit : concerne\n    class Commande {\n        +Date date\n        +float total\n        +calculerTotal()\n    }\n    class Produit {\n        +String ref\n        +float prix\n    }"
+  },
+  {
+    "prompt": "Cas d'utilisation pour un Distributeur de Billets (DAB) : Le Client retire de l'argent. Le retrait nécessite une authentification préalable.",
+    "type": "USE_CASE",
+    "mermaid": "useCaseDiagram\n    actor Client\n    actor \"Système Bancaire\" as Bank\n    usecase \"Retirer Argent\" as UC1\n    usecase \"S'authentifier\" as UC2\n    Client --> UC1\n    UC1 ..> UC2 : <<include>>\n    UC1 -- Bank"
+  },
+  {
+    "prompt": "Séquence de Connexion : l'Utilisateur saisit ses identifiants sur la Page de Login. La Page demande au Contrôleur de vérifier. le Contrôleur interroge la Base de Données.",
+    "type": "SEQUENCE",
+    "mermaid": "sequenceDiagram\n    actor U as Utilisateur\n    participant P as PageLogin\n    participant C as AuthController\n    participant DB as Database\n\n    U->>P: Saisir identifiants\n    P->>C: login(user, pass)\n    C->>DB: findUser(user)\n    DB-->>C: UserFound\n    C-->>P: Token JWT\n    P-->>U: Redirection Dashboard"
+  },
+  {
+    "prompt": "Processus d'approbation : Un employé soumet une demande. Si le montant est > 1000, le Manager doit approuver. Sinon, c'est auto-approuvé. Enfin la comptabilité paie.",
+    "type": "ACTIVITY",
+    "mermaid": "stateDiagram-v2\n    [*] --> Soumission\n    Soumission --> VerificationMontant\n    state VerificationMontant <<choice>>\n    VerificationMontant --> ApprobationManager : si > 1000\n    VerificationMontant --> AutoApprouve : si <= 1000\n    ApprobationManager --> Paiement\n    AutoApprouve --> Paiement\n    Paiement --> [*]"
+  },
+  {
+    "prompt": "Système de Capteurs : Un Capteur envoie des données à une Passerelle. La Passerelle stocke en local puis synchronise avec le Cloud.",
+    "type": "SEQUENCE",
+    "mermaid": "sequenceDiagram\n    participant S as Capteur\n    participant G as Gateway\n    participant C as Cloud\n\n    loop Toutes les 5 minutes\n        S->>G: Envoyer Données\n        G->>G: Stockage Local\n    end\n    G->>C: Synchronisation (Bulk)\n    C-->>G: OK"
+  }
+]
