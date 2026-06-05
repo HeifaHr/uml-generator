@@ -14,16 +14,20 @@ export class RegisterDto {
   @IsNotEmpty()
   email: string;
 
-  @ApiProperty({ 
-    example: 'StrongPass123!', 
+  @ApiProperty({
+    example: 'StrongPass123!',
     minLength: 8,
-    description: 'Mot de passe robuste (Min 8 caractères, 1 majuscule, 1 chiffre, 1 caractère spécial)' 
+    description:
+      'Mot de passe robuste (Min 8 caractères, 1 majuscule, 1 chiffre, 1 caractère spécial)',
   })
   @IsString()
   @IsNotEmpty()
-  @MinLength(8, { message: 'Le mot de passe doit contenir au moins 8 caractères' })
+  @MinLength(8, {
+    message: 'Le mot de passe doit contenir au moins 8 caractères',
+  })
   @Matches(/((?=.*\d)|(?=.*\W+))(?![.\n])(?=.*[A-Z])(?=.*[a-z]).*$/, {
-    message: 'Le mot de passe est trop faible (doit inclure majuscule, chiffre et caractère spécial)',
+    message:
+      'Le mot de passe est trop faible (doit inclure majuscule, chiffre et caractère spécial)',
   })
   password: string;
 

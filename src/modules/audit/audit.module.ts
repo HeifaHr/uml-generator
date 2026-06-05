@@ -9,7 +9,7 @@ import { AdminController } from './admin.controller';
 @Module({
   controllers: [AdminController],
   providers: [
-    AuditService, 
+    AuditService,
     AuditRepository,
     {
       provide: APP_INTERCEPTOR,

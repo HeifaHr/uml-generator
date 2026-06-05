@@ -1,4 +1,12 @@
-import { Controller, Get, Patch, Param, Body, UseGuards, Query } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Patch,
+  Param,
+  Body,
+  UseGuards,
+  Query,
+} from '@nestjs/common';
 import { PrismaService } from '@database/prisma.service';
 import { JwtAuthGuard } from '@modules/auth/guards/jwt-auth.guard';
 import { RolesGuard } from '@common/guards/roles.guard';
@@ -15,7 +23,7 @@ export class AdminController {
   constructor(private readonly prisma: PrismaService) {}
 
   @Get('audit-logs')
-  @ApiOperation({ summary: 'Consulter les logs d\'audit (Admin uniquement)' })
+  @ApiOperation({ summary: "Consulter les logs d'audit (Admin uniquement)" })
   async getAuditLogs(@Query('limit') limit = 100) {
     return this.prisma.auditLog.findMany({
       take: Number(limit),

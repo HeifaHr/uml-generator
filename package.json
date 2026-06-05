@@ -10,6 +10,7 @@
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "nest start",
     "start:dev": "nest start --watch",
+    "dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
     "start:prod": "node dist/main",
     "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
@@ -17,7 +18,11 @@
     "test:watch": "jest --watch",
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
-    "test:e2e": "jest --config ./test/jest-e2e.json"
+    "test:e2e": "jest --config ./test/jest-e2e.json",
+    "export-dataset": "ts-node -r tsconfig-paths/register src/infrastructure/ai/scripts/export-dataset.ts",
+    "validate-dataset": "ts-node -r tsconfig-paths/register src/infrastructure/ai/scripts/validate-dataset.ts",
+    "expand-dataset": "ts-node -r tsconfig-paths/register src/infrastructure/ai/scripts/expand-dataset.ts",
+    "evaluate": "ts-node -r tsconfig-paths/register src/infrastructure/ai/scripts/evaluate.ts"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
@@ -83,6 +88,13 @@
     "testRegex": ".*\\.spec\\.ts$",
     "transform": {
       "^.+\\.(t|j)s$": "ts-jest"
+    },
+    "moduleNameMapper": {
+      "^@database/(.*)$": "<rootDir>/infrastructure/database/$1",
+      "^@ai/(.*)$": "<rootDir>/infrastructure/ai/$1",
+      "^@modules/(.*)$": "<rootDir>/modules/$1",
+      "^@common/(.*)$": "<rootDir>/common/$1",
+      "^@config/(.*)$": "<rootDir>/config/$1"
     },
     "collectCoverageFrom": [
       "**/*.(t|j)s"

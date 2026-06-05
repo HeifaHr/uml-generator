@@ -33,7 +33,7 @@ export class AuditInterceptor implements NestInterceptor {
             const action = `${method} ${url}`;
             const targetEntity = this.extractEntity(url);
             const targetId = response?.id || body?.id || null;
-            
+
             await this.auditService.log(
               userPayload.sub,
               action,
@@ -43,7 +43,7 @@ export class AuditInterceptor implements NestInterceptor {
                 statusCode: context.switchToHttp().getResponse().statusCode,
                 ip: request.ip,
                 userAgent: request.headers['user-agent'],
-              }
+              },
             );
           }
         } catch (error) {

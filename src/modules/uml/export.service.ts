@@ -9,13 +9,16 @@ export class ExportService {
    * @param mermaidCode Code Mermaid du diagramme
    * @param format 'svg' | 'png' | 'pdf'
    */
-  async getExportUrl(mermaidCode: string, format: string = 'png'): Promise<string> {
+  async getExportUrl(
+    mermaidCode: string,
+    format: string = 'png',
+  ): Promise<string> {
     try {
       // Kroki peut recevoir le code via POST et retourner l'image ou un redirect
       // Mais pour plus de simplicité ici, on va renvoyer l'URL publique de Kroki
       // Pour Mermaid, le path est /mermaid/format/base64(zlib(code))
       // Cependant, Kroki supporte aussi le POST direct.
-      
+
       const response = await fetch(`${this.krokiUrl}/mermaid/${format}`, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain' },
@@ -28,9 +31,13 @@ export class ExportService {
 
       // Au lieu de télécharger l'image, on peut aussi l'héberger ou renvoyer un lien direct.
       // Pour une API, renvoyer l'image sous forme de stream est souvent préférable.
-      return `${this.krokiUrl}/mermaid/${format}/` + this.encodeCode(mermaidCode);
+      return (
+        `${this.krokiUrl}/mermaid/${format}/` + this.encodeCode(mermaidCode)
+      );
     } catch (error) {
-      throw new InternalServerErrorException('Erreur lors de l\'export du diagramme');
+      throw new InternalServerErrorException(
+        "Erreur lors de l'export du diagramme",
+      );
     }
   }
 
@@ -39,7 +46,8 @@ export class ExportService {
     // En JS pur sans buffers Node intenses, c'est complexe.
     // On va utiliser le POST direct et renvoyer le résultat ou l'URL persistante.
     // Pour cet exemple, on se contentera du lien vers le service.
-    return Buffer.from(code).toString('base64')
+    return Buffer.from(code)
+      .toString('base64')
       .replace(/\+/g, '-')
       .replace(/\//g, '_');
   }

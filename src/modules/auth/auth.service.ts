@@ -1,4 +1,8 @@
-import { Injectable, UnauthorizedException, ConflictException } from '@nestjs/common';
+import {
+  Injectable,
+  UnauthorizedException,
+  ConflictException,
+} from '@nestjs/common';
 import { UsersService } from '../users/users.service';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
@@ -30,21 +34,33 @@ export class AuthService {
 
   async login(loginDto: LoginDto) {
     const user = await this.usersService.findByEmail(loginDto.email);
-    
+
     if (!user) {
-      await this.auditService.log('SYSTEM', 'LOGIN_FAILED', 'User', undefined, { email: loginDto.email, reason: 'User not found' });
+      await this.auditService.log('SYSTEM', 'LOGIN_FAILED', 'User', undefined, {
+        email: loginDto.email,
+        reason: 'User not found',
+      });
       throw new UnauthorizedException('Identifiants invalides');
     }
 
-    const isPasswordValid = await bcrypt.compare(loginDto.password, user.passwordHash);
+    const isPasswordValid = await bcrypt.compare(
+      loginDto.password,
+      user.passwordHash,
+    );
     if (!isPasswordValid) {
-      await this.auditService.log(user.id, 'LOGIN_FAILED', 'User', user.id, { reason: 'Invalid password' });
+      await this.auditService.log(user.id, 'LOGIN_FAILED', 'User', user.id, {
+        reason: 'Invalid password',
+      });
       throw new UnauthorizedException('Identifiants invalides');
     }
 
     if (!user.isActive) {
-      await this.auditService.log(user.id, 'LOGIN_FAILED', 'User', user.id, { reason: 'Account deactivated' });
-      throw new UnauthorizedException('Votre compte est désactivé. Veuillez contacter le support.');
+      await this.auditService.log(user.id, 'LOGIN_FAILED', 'User', user.id, {
+        reason: 'Account deactivated',
+      });
+      throw new UnauthorizedException(
+        'Votre compte est désactivé. Veuillez contacter le support.',
+      );
     }
 
     await this.auditService.log(user.id, 'LOGIN_SUCCESS', 'User', user.id);
@@ -53,7 +69,11 @@ export class AuthService {
 
   async refreshTokens(refreshToken: string) {
     const tokenRecord = await this.refreshTokenRepo.findByToken(refreshToken);
-    if (!tokenRecord || tokenRecord.isRevoked || tokenRecord.expiresAt < new Date()) {
+    if (
+      !tokenRecord ||
+      tokenRecord.isRevoked ||
+      tokenRecord.expiresAt < new Date()
+    ) {
       throw new UnauthorizedException('Refresh token invalide ou expiré');
     }
 
@@ -78,7 +98,7 @@ export class AuthService {
     const payload: JwtPayload = { sub: userId, email, role };
 
     const accessToken = this.jwtService.sign(payload);
-    
+
     // Générer un refresh token aléatoire fort
     const refreshToken = crypto.randomBytes(40).toString('hex');
     const expiresAt = new Date();

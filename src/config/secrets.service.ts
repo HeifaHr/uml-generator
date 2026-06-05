@@ -19,8 +19,25 @@ export class SecretsService {
     return this.getOrThrow('JWT_REFRESH_SECRET');
   }
 
-  get aiApiKey(): string {
-    return this.getOrThrow('AI_API_KEY');
+  get aiApiKey(): string | undefined {
+    return this.configService.get<string>('AI_API_KEY');
+  }
+
+  get llamaBaseUrl(): string {
+    return this.configService.get<string>(
+      'LLAMA_BASE_URL',
+      'http://localhost:11434',
+    );
+  }
+
+  get llamaModel(): string {
+    return this.configService.get<string>('LLAMA_MODEL', 'llama3-mermaid-uml');
+  }
+
+  get useLlama(): boolean {
+    // Treat string representation from dotenv validation cleanly
+    const val = this.configService.get<string | boolean>('USE_LLAMA', false);
+    return val === true || val === 'true';
   }
 
   get port(): number {

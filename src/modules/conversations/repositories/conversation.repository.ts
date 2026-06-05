@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { PrismaService } from '../../../database/prisma.service';
+import { PrismaService } from '@database/prisma.service';
 import { Conversation, Prisma } from '@prisma/client';
 
 @Injectable()
@@ -34,7 +34,10 @@ export class ConversationRepository {
     });
   }
 
-  async update(id: string, data: Prisma.ConversationUpdateInput): Promise<Conversation> {
+  async update(
+    id: string,
+    data: Prisma.ConversationUpdateInput,
+  ): Promise<Conversation> {
     return this.prisma.conversation.update({
       where: { id },
       data,

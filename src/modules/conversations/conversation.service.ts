@@ -43,7 +43,8 @@ export class ConversationService {
 
     // 2. Auto-update title if it's the first message or still named 'Nouvelle discussion'
     if (!conversation.title || conversation.title === 'Nouvelle discussion') {
-      const autoTitle = content.length > 30 ? content.substring(0, 30) + '...' : content;
+      const autoTitle =
+        content.length > 30 ? content.substring(0, 30) + '...' : content;
       await this.conversationRepo.update(conversationId, { title: autoTitle });
     }
 

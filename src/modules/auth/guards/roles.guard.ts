@@ -1,4 +1,9 @@
-import { Injectable, CanActivate, ExecutionContext, ForbiddenException } from '@nestjs/common';
+import {
+  Injectable,
+  CanActivate,
+  ExecutionContext,
+  ForbiddenException,
+} from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { Role } from '@prisma/client';
 import { ROLES_KEY } from '@common/decorators/roles.decorator';
@@ -26,9 +31,11 @@ export class RolesGuard implements CanActivate {
     }
 
     const hasRole = requiredRoles.some((role) => userPayload.role === role);
-    
+
     if (!hasRole) {
-      throw new ForbiddenException('Vous n\'avez pas les droits nécessaires pour accéder à cette ressource');
+      throw new ForbiddenException(
+        "Vous n'avez pas les droits nécessaires pour accéder à cette ressource",
+      );
     }
 
     return hasRole;

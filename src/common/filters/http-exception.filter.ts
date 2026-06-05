@@ -33,8 +33,11 @@ export class HttpExceptionFilter implements ExceptionFilter {
     if (exception instanceof HttpException) {
       status = exception.getStatus();
       const exceptionResponse = exception.getResponse();
-      message = typeof exceptionResponse === 'object' && 'message' in exceptionResponse
-          ? (exceptionResponse as Record<string, unknown>).message as string | string[]
+      message =
+        typeof exceptionResponse === 'object' && 'message' in exceptionResponse
+          ? ((exceptionResponse as Record<string, unknown>).message as
+              | string
+              | string[])
           : exception.message;
     } else if (this.isPrismaError(exception)) {
       status = HttpStatus.BAD_REQUEST;
@@ -45,7 +48,9 @@ export class HttpExceptionFilter implements ExceptionFilter {
 
     this.logger.error(
       `[${request.method}] ${request.url} → ${status}: ${JSON.stringify(message)}`,
-      status === HttpStatus.INTERNAL_SERVER_ERROR && exception instanceof Error ? exception.stack : undefined
+      status === HttpStatus.INTERNAL_SERVER_ERROR && exception instanceof Error
+        ? exception.stack
+        : undefined,
     );
 
     response.status(status).json({

@@ -1,12 +1,16 @@
 import { Injectable } from '@nestjs/common';
-import { PrismaService } from '../../../database/prisma.service';
+import { PrismaService } from '@database/prisma.service';
 import { RefreshToken } from '@prisma/client';
 
 @Injectable()
 export class RefreshTokenRepository {
   constructor(private readonly prisma: PrismaService) {}
 
-  async create(userId: string, token: string, expiresAt: Date): Promise<RefreshToken> {
+  async create(
+    userId: string,
+    token: string,
+    expiresAt: Date,
+  ): Promise<RefreshToken> {
     return this.prisma.refreshToken.create({
       data: { userId, token, expiresAt },
     });

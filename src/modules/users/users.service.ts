@@ -1,4 +1,8 @@
-import { Injectable, ConflictException, UnauthorizedException } from '@nestjs/common';
+import {
+  Injectable,
+  ConflictException,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { UserRepository } from './repositories/user.repository';
 import * as bcrypt from 'bcrypt';
 import { RegisterDto } from '../auth/dto/register.dto';
@@ -9,7 +13,9 @@ export class UsersService {
   constructor(private readonly userRepository: UserRepository) {}
 
   async create(createData: RegisterDto) {
-    const existingUser = await this.userRepository.findByEmail(createData.email);
+    const existingUser = await this.userRepository.findByEmail(
+      createData.email,
+    );
     if (existingUser) {
       throw new ConflictException('Cet email est déjà utilisé.');
     }
@@ -60,9 +66,12 @@ export class UsersService {
       throw new UnauthorizedException('Utilisateur non trouvé');
     }
 
-    const isPasswordValid = await bcrypt.compare(dto.oldPassword, user.passwordHash);
+    const isPasswordValid = await bcrypt.compare(
+      dto.oldPassword,
+      user.passwordHash,
+    );
     if (!isPasswordValid) {
-      throw new UnauthorizedException('L\'ancien mot de passe est incorrect');
+      throw new UnauthorizedException("L'ancien mot de passe est incorrect");
     }
 
     const hashedPassword = await this.hashPassword(dto.newPassword);

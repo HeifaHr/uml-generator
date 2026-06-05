@@ -18,18 +18,20 @@ import { SecretsModule } from '@config/secrets.module';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({ 
+    ConfigModule.forRoot({
       isGlobal: true,
       validationSchema: configValidationSchema,
     }),
     SecretsModule,
-    ThrottlerModule.forRoot([{
-      ttl: 60000,
-      limit: 10,
-    }]),
-    PrismaModule, 
-    AuthModule, 
-    UsersModule, 
+    ThrottlerModule.forRoot([
+      {
+        ttl: 60000,
+        limit: 10,
+      },
+    ]),
+    PrismaModule,
+    AuthModule,
+    UsersModule,
     UmlModule,
     AuditModule,
     ConversationsModule,
